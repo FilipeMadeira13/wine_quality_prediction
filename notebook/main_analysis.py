@@ -78,23 +78,23 @@ def split_data(
     X: pd.DataFrame, y: pd.Series
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series]:
     X_train_val, X_test, y_train_val, y_test = train_test_split(
-        X, y, test_size=0.15, stratify=y, random_state=42
+        X, y, test_size=0.15, stratify=y, random_state=0
     )
     X_train, X_val, y_train, y_val = train_test_split(
         X_train_val,
         y_train_val,
         test_size=0.1765,
         stratify=y_train_val,
-        random_state=42,
+        random_state=0,
     )
     return X_train, X_val, X_test, y_train, y_val, y_test
 
 
 def build_model_pipeline() -> ImbPipeline:
     classifier = RandomForestClassifier(
-        max_depth=10, class_weight="balanced", random_state=42
+        max_depth=10, class_weight="balanced", random_state=0
     )
-    return ImbPipeline([("smote", SMOTE(random_state=42)), ("classifier", classifier)])
+    return ImbPipeline([("smote", SMOTE(random_state=0)), ("classifier", classifier)])
 
 
 def evaluate_model(model, X, y, title: str) -> None:
@@ -112,19 +112,19 @@ def evaluate_model(model, X, y, title: str) -> None:
 def compare_algorithms(X: pd.DataFrame, y: pd.Series, cv: StratifiedKFold) -> dict:
     algorithms = {
         "RandomForest": RandomForestClassifier(
-            max_depth=10, class_weight="balanced", random_state=42
+            max_depth=10, class_weight="balanced", random_state=0
         ),
-        "ExtraTrees": ExtraTreesClassifier(class_weight="balanced", random_state=42),
-        "GradientBoosting": GradientBoostingClassifier(random_state=42),
+        "ExtraTrees": ExtraTreesClassifier(class_weight="balanced", random_state=0),
+        "GradientBoosting": GradientBoostingClassifier(random_state=0),
         "XGBoost": XGBClassifier(
-            use_label_encoder=False, eval_metric="mlogloss", random_state=42
+            scale_pos_weight=1, use_label_encoder=False, eval_metric="mlogloss", random_state=0
         ),
     }
     results = {}
 
     for name, estimator in algorithms.items():
         pipeline = ImbPipeline(
-            [("smote", SMOTE(random_state=42)), ("model", estimator)]
+            [("smote", SMOTE(random_state=0)), ("model", estimator)]
         )
         scores = cross_validate(
             pipeline, X, y, cv=cv, scoring=["recall_weighted", "accuracy"], n_jobs=-1
@@ -182,7 +182,7 @@ def main() -> None:
     print("\nTrain / Val / Test sizes:")
     print(f"X_train: {X_train.shape}, X_val: {X_val.shape}, X_test: {X_test.shape}")
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
     algorithm_results = compare_algorithms(X_train, y_train, cv)
 
     best_model_pipeline = build_model_pipeline()
