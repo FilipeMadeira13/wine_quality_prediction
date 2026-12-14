@@ -23,31 +23,70 @@ Este projeto realiza análise exploratória e modelagem preditiva para o dataset
 - o uso de `SMOTE` em um pipeline com `RandomForestClassifier` reduz o impacto do desbalanceamento
 - a métrica de recall ponderado é indicada para avaliar modelos em presença de classes desiguais
 
+## Requisitos
+
+- Python 3.11 ou superior (exigido pelo `pandas` 3.x; testado com Python 3.13)
+- Dependências listadas em `requirements.txt`: `numpy`, `pandas`, `scikit-learn`, `seaborn`, `matplotlib`, `imbalanced-learn`, `xgboost` e `jupyter`
+
 ## Como usar
 
-1. Crie e ative um ambiente virtual:
+Todos os comandos abaixo devem ser executados na pasta raiz do projeto.
+
+### 1. Crie e ative um ambiente virtual
+
+**Linux / macOS / WSL**
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+python3 -m venv venv
+source venv/bin/activate
 ```
 
-2. Instale as dependências:
+> No Debian/Ubuntu, se aparecer o erro `ensurepip is not available`, instale o pacote do venv antes: `sudo apt install python3-venv`.
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
+
+> Se o PowerShell bloquear a execução do script, rode uma vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+**Windows (Prompt de Comando — cmd)**
+
+```bat
+python -m venv venv
+venv\Scripts\activate.bat
+```
+
+Com o ambiente ativo, o prompt do terminal passa a começar com `(venv)`.
+
+### 2. Instale as dependências
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-3. Execute a análise:
+### 3. Execute a análise
 
 ```bash
 python notebook/main_analysis.py
 ```
 
-## Requisitos
+O script abre os gráficos em janelas do `matplotlib`; a execução continua quando cada janela é fechada.
 
-- Python 3.11+ recomendado
-- `pandas`, `numpy`, `scikit-learn`, `seaborn`, `matplotlib`, `imbalanced-learn`, `xgboost`
+Para explorar o notebook:
+
+```bash
+jupyter notebook notebook/main.ipynb
+```
+
+### 4. Desative o ambiente (opcional)
+
+```bash
+deactivate
+```
 
 ## Resultados esperados
 
